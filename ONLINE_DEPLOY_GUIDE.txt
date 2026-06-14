@@ -1,0 +1,43 @@
+
+Ayaan Electronics Online POS - Mobile Anywhere Setup
+
+Is ZIP ko hosting par upload kar ke aap mobile se kahin bhi software chala sakte hain.
+
+Recommended Easy Hosting: Render.com
+
+Steps:
+1. GitHub account banayen/login karen.
+2. Is ZIP ko extract karen.
+3. Extracted folder ko GitHub repository mein upload karen.
+4. Render.com par login karen.
+5. New + > Web Service select karen.
+6. GitHub repository connect karen.
+7. Settings:
+   Build Command: pip install -r requirements.txt
+   Start Command: gunicorn app:app --bind 0.0.0.0:$PORT
+8. Deploy press karen.
+9. Deploy ke baad Render aap ko public URL dega:
+   example: https://ayaan-electronics-pos.onrender.com
+10. Mobile browser se ye URL open karen.
+
+Login:
+admin / 1234
+
+Important:
+- Free hosting par app kuch der idle hone ke baad sleep ho sakti hai.
+- Real business use ke liye paid hosting/VPS better hai.
+- SQLite database included hai, lekin production mein regular backup zaroor rakhen.
+- Full WhatsApp auto-send ke liye WhatsApp Business API chahiye.
+- Current WhatsApp button message ready karta hai, Send manually press karna hota hai.
+
+VPS Setup:
+1. Ubuntu VPS lein.
+2. Commands:
+   sudo apt update
+   sudo apt install python3 python3-pip unzip -y
+   unzip Ayaan_Electronics_Online_POS_WebApp_Hosting_Ready.zip
+   cd Ayaan_Electronics_Online_POS_WebApp_Hosting_Ready
+   pip3 install -r requirements.txt
+   gunicorn app:app --bind 0.0.0.0:5000
+3. Browser:
+   http://YOUR_SERVER_IP:5000
